@@ -1,0 +1,36 @@
+POS AU - WINDOWS DOCKER AUTO-REPAIR
+
+Error shown in PowerShell:
+  [POS AU] ERROR: Docker CLI is missing.
+
+Cause: Docker Desktop is not installed, or docker.exe cannot be found.
+The error is NOT caused by PostgreSQL or POS AU source code.
+
+FASTEST FIX (inside your existing POS AU project folder):
+  Double-click: SUA-LOI-DOCKER-VA-CHAY-POS.cmd
+or run in PowerShell:
+  .\SUA-LOI-DOCKER-VA-CHAY-POS.cmd
+
+This launcher will:
+  1. Check the existing Docker CLI in PATH, Program Files, and per-user installs.
+  2. If missing, use winget (Microsoft package manager) to install Docker Desktop.
+  3. If needed, attempt WSL 2 installation (may require Administrator and restart).
+  4. Start Docker Desktop and verify the Docker Engine and Compose.
+  5. Preserve existing .env and PostgreSQL data volumes.
+  6. Start POS AU and PostgreSQL, then open http://localhost:3100.
+
+WINDOWS REQUIREMENTS:
+  Supported 64-bit Windows 10/11, 8 GB RAM, virtualization enabled,
+  access to the Internet for Docker images; WSL 2 is the default backend.
+
+IMPORTANT:
+  - If Windows requests a restart, restart the computer and run the launcher again.
+  - The first time, Docker Desktop may ask you to accept its license and finish setup.
+  - Do not run 'docker compose down -v' because it deletes the database volume.
+  - This script runs on YOUR Windows machine when YOU launch it. ChatGPT cannot
+    access or execute files on the D: drive from inside this conversation.
+
+Official Docker installation guide:
+  https://docs.docker.com/desktop/setup/install/windows-install/
+Official Microsoft WSL installation guide:
+  https://learn.microsoft.com/windows/wsl/install

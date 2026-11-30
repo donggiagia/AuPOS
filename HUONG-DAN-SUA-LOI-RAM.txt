@@ -1,0 +1,47 @@
+POS AU v1.2.4 - RAM CHECK FIX / WINDOWS SETUP
+=============================================
+
+ERROR FIXED:
+  "Detected Windows: Windows 10 Pro build 19045"
+  "RAM: 7.9 GB"
+  "Docker Desktop requires at least 8 GB RAM"
+
+Reason: Win32_ComputerSystem.TotalPhysicalMemory reports usable RAM, which can
+show 7.9 GiB on an 8 GiB PC after BIOS/iGPU hardware reservation.
+
+The updated check reads physical DIMM capacity from Win32_PhysicalMemory first.
+If 8 GB or more is installed, Windows's lower usable RAM value does NOT abort
+Docker installation. Below 8 GB physical RAM, Docker's hardware requirement
+cannot be bypassed; the script displays a clear stop message.
+
+INSTALL ON YOUR PC (existing POS AU directory):
+1) BACK UP .env and any important POS data. Do not delete Docker volumes.
+2) Extract EVERY file and directory in this PATCH zip into the existing POS
+   project directory, for example D:\GoogleDrive\AI_CODING\pos-au .
+   If asked, overwrite the matching old launcher and scripts files.
+3) Open PowerShell in that POS directory and run exactly:
+     .\SUA-LOI-DOCKER-VA-CHAY-POS.cmd
+   You may also double-click CHAY-THU-WINDOWS.bat in File Explorer.
+4) If Windows asks for license/UAC/restart/WSL setup, complete those steps,
+   then run the launcher again.
+5) After Docker and the containers pass health checks open:
+     http://localhost:3100
+
+IF YOU STILL SEE "RAM: 7.9 GB" AND "requires at least 8 GB RAM":
+  The old scripts/install-docker-windows.ps1 was not overwritten.
+  Inspect the file modified time or unzip the patch again including scripts/.
+
+CHECK INSTALLED RAM in PowerShell:
+  Get-CimInstance Win32_PhysicalMemory | Select-Object Capacity,Manufacturer
+CHECK WSL:
+  wsl --version
+CHECK DOCKER:
+  docker version
+
+Requirements from Docker: Windows 10 Pro x64 22H2 build 19045 is eligible,
+8 GB installed physical RAM, enabled virtualization, WSL 2 updated.
+The script cannot bypass actual hardware or WSL prerequisites.
+The fix is NOT an installation on your remote computer: it must be run there.
+
+Note: The project retains .env and PostgreSQL named volumes. Never run
+'docker compose down -v' unless you intend to delete the POS database.

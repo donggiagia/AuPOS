@@ -1,0 +1,69 @@
+name: pos-au
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pos_au
+      POSTGRES_USER: pos_au
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run bash deploy/02-configure.sh first}
+    volumes:
+      - pos_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U pos_au -d pos_au']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Only internal Docker network: 5432 is not published on VPS.
+
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: 3100
+      DATABASE_URL: postgresql://pos_au:${DB_PASSWORD:?Run setup first}@db:5432/pos_au
+      APP_SECRET: ${APP_SECRET:?Run setup first}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3100}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      WEB_DIST: /app/apps/web/dist
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-0}
+      ENABLE_KIOSK_PILOT_CASH: ${ENABLE_KIOSK_PILOT_CASH:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - '${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-3100}:3100'
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3100/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # Start on demand: docker compose --profile admin up -d pgadmin
+  # For security, 5050 binds ONLY to VPS loopback; use SSH port forwarding to access it.
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    profiles: [admin]
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:?Run bash deploy/02-configure.sh first}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Run bash deploy/02-configure.sh first}
+      PGADMIN_DISABLE_POSTFIX: '1'
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: 'True'
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./deploy/pgadmin-servers.json:/pgadmin4/servers.json:ro,Z
+    ports:
+      - '127.0.0.1:${PGADMIN_PORT:-5050}:80'
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 512m
+
+volumes:
+  pos_data:
+  pgadmin_data:

@@ -1,0 +1,15 @@
+{
+  "marketLocaleOptions": 61,
+  "distinctFlags": 56,
+  "distinctBaseLanguages": 41,
+  "languagesWithDraftCoreLabels": 40,
+  "partialBaseLanguageGlossaries": 11,
+  "draftCoreKeys": 33,
+  "draftKioskKdsKeys": 18,
+  "coreCatalogLocales": [
+    "en",
+    "vi",
+    "zh-CN"
+  ],
+  "note": "Draft translations need native-speaker/legal/payment-context QA before commercial enablement"
+}
