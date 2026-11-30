@@ -1,0 +1,1 @@
+{"name":"POS AU Self Order Kiosk","short_name":"POS AU Kiosk","start_url":"/kiosk","scope":"/kiosk","display":"standalone","background_color":"#0b3f3d","theme_color":"#0b3f3d","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}

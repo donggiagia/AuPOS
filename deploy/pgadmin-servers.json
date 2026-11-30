@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "POS AU PostgreSQL 17",
+      "Group": "POS AU",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "pos_au",
+      "Username": "pos_au",
+      "SSLMode": "prefer"
+    }
+  }
+}

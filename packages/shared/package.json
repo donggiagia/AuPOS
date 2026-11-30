@@ -1,0 +1,11 @@
+{
+  "name": "@pos/shared",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/types.ts",
+    "./i18n-messages": "./src/i18n-messages.ts",
+    "./printing": "./src/printing.ts"
+  }
+}

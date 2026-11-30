@@ -1,0 +1,26 @@
+node_modules
+**/node_modules
+**/dist
+.git
+.env
+.env.*.local
+backups
+test-results
+playwright-report
+*.zip
+*.log
+tests/screenshots
+
+# Handoff data and agent docs must NOT enter Docker build context/images.
+reference-data/
+REFERENCE_PRIVATE/
+REFERENCE_EXTRACTED_LOCAL/
+.claude/
+docs/handoff/
+**/*.bak
+**/*.bacpac
+**/*.dump
+**/*.backup
+**/*.xlsx
+**/*.xls
+**/*.csv
